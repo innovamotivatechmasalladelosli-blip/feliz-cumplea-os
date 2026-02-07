@@ -2,18 +2,20 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Feliz Cumpleaños Mamá!</title>
-    <!-- Fuentes de Google -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Mami Querida - Con Todo Mi Amor</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    
     <style>
         :root {
             --primary: #ff85a2;
             --secondary: #fbb1bd;
             --dark: #4a4a4a;
             --light: #ffffff;
+            --magic: #ffd700;
         }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
@@ -21,235 +23,310 @@
             font-family: 'Montserrat', sans-serif;
             background-color: #fffafb;
             color: var(--dark);
-            scroll-behavior: smooth;
             overflow-x: hidden;
         }
 
-        /* --- NAVEGACIÓN --- */
+        /* FONDO ANIMADO */
+        #star-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* NAVEGACIÓN SUPERIOR */
         nav {
+            position: fixed;
+            top: 0; width: 100%;
             background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
-            padding: 15px 0;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
+            backdrop-filter: blur(10px);
             z-index: 1000;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transform: translateY(-100%);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
-        nav a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 600;
-            font-size: 0.85rem;
+        nav.visible { transform: translateY(0); }
+        
+        .nav-links { display: flex; gap: 12px; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-weight: 600; 
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
         }
 
-        /* --- PORTADA --- */
+        /* MODAL DE CONFIGURACIÓN */
+        #setup-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .setup-card {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .setup-card h3 { font-family: 'Dancing Script'; font-size: 2.2rem; color: var(--primary); margin: 0 0 15px 0; }
+        .setup-card input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #eee; border-radius: 12px; }
+        .btn-apply {
+            width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; margin-top: 15px;
+        }
+
+        /* HERO SECTION */
         header {
-            min-height: 80vh;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.7)), 
+            padding: 20px;
+            background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
                         url('https://images.unsplash.com/photo-1490750967868-58cb75069ed6?auto=format&fit=crop&w=1500&q=80');
             background-size: cover;
             background-position: center;
-            padding: 40px 20px;
+            z-index: 1;
+        }
+        .hero-title { font-family: 'Dancing Script', cursive; font-size: clamp(3rem, 12vw, 6rem); color: var(--primary); margin: 0; text-shadow: 2px 2px 10px white; }
+        
+        .btn-start { 
+            background: var(--primary); color: white; border: none; padding: 18px 45px; border-radius: 50px; 
+            font-size: 1.15rem; font-weight: 600; cursor: pointer; margin-top: 30px; 
+            box-shadow: 0 10px 30px rgba(255, 133, 162, 0.4); transition: 0.3s; 
         }
 
-        .hero-title {
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(3.5rem, 12vw, 6rem);
-            color: var(--primary);
-            margin: 0;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.1);
-        }
+        /* CONTENIDO PRINCIPAL */
+        .main-content { max-width: 1000px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1; }
+        
+        .message-section { display: flex; flex-direction: column; align-items: center; gap: 40px; margin-bottom: 80px; }
+        @media (min-width: 768px) { .message-section { flex-direction: row; } }
 
-        .hero-subtitle {
-            font-size: clamp(1.2rem, 5vw, 2.2rem);
-            margin: 20px 0;
-            font-weight: 300;
-            color: #555;
-        }
-
-        .btn-small {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 35px;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(255, 133, 162, 0.4);
-            transition: 0.3s;
-        }
-
-        .btn-small:hover {
-            transform: scale(1.05);
-            background: #ff5c81;
-        }
-
-        /* --- CONTENIDO --- */
-        .main-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 80px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .photo-side {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Ilustración de flores en lugar de foto */
-        .flower-illustration {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            text-align: center;
-            border: 2px dashed var(--secondary);
-        }
-
-        .text-side {
-            flex: 1.5;
-            min-width: 300px;
-        }
-
-        .text-side h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(2.5rem, 8vw, 3.5rem);
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .message-p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #444;
-        }
-
-        /* --- CARDS --- */
-        .cards-grid {
-            background: var(--secondary);
-            padding: 60px 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px 20px;
-            border-radius: 15px;
+        .flower-card { 
+            background: white; padding: 30px; border-radius: 35px; box-shadow: 0 15px 40px rgba(255, 133, 162, 0.1); border: 2px solid var(--secondary); 
             text-align: center;
         }
-
-        .card h3 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 10px;
+        
+        .letter-container { 
+            font-size: 1.1rem; line-height: 1.8; color: #444; background: white; 
+            padding: 35px; border-radius: 25px; border-left: 8px solid var(--primary); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); 
         }
 
-        footer {
-            padding: 40px;
-            text-align: center;
-            font-weight: 600;
-            color: var(--primary);
-            background: white;
+        /* VIDEO SECTION */
+        .video-container { 
+            max-width: 850px; margin: 60px auto; border-radius: 30px; overflow: hidden; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2); border: 6px solid white; background: #000;
+            position: relative; padding-top: 56.25%;
+        }
+        .video-container iframe, .video-container video { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
         }
 
-        @media (max-width: 768px) {
-            .main-container { flex-direction: column; text-align: center; }
+        /* SECCIÓN FRASES (RECUPERADA) */
+        .frases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 80px; }
+        .frase-card { 
+            background: white; padding: 40px 25px; border-radius: 30px; text-align: center; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s;
+            border-bottom: 5px solid transparent;
         }
+        .frase-card:hover { transform: translateY(-5px); border-bottom-color: var(--primary); }
+        .frase-card h3 { font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+        .frase-card p { font-style: italic; color: #666; font-size: 1rem; }
+
+        /* CONTROL MÚSICA */
+        #music-btn { 
+            position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; 
+            background: white; border-radius: 50%; display: none; align-items: center; 
+            justify-content: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); z-index: 1500; 
+            cursor: pointer; border: 2px solid var(--primary); font-size: 1.4rem;
+        }
+
+        footer { padding: 60px 20px; text-align: center; color: var(--primary); font-weight: 600; font-size: 1rem; }
     </style>
 </head>
 <body>
 
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#mensaje">Mensaje</a>
+    <!-- MENÚ CON TODAS LAS SECCIONES -->
+    <nav id="top-nav">
+        <div style="font-family:'Dancing Script'; font-size:1.6rem; color:var(--primary);">Mami</div>
+        <div class="nav-links">
+            <a href="#mensaje">Carta</a>
+            <a href="#video">Video</a>
+            <a href="#frases">Frases</a>
+        </div>
+        <button onclick="toggleSetup()" style="background:var(--primary); color:white; border:none; padding:6px 10px; border-radius:12px; font-size:0.6rem; cursor:pointer; font-weight:bold;">AJUSTES</button>
     </nav>
 
-    <header id="inicio">
-        <h1 class="hero-title">¡Feliz Cumpleaños!</h1>
-        <p class="hero-subtitle">Para la mujer más especial del mundo</p>
-        <button class="btn-small" onclick="lanzarConfeti()">¡Toca aquí Mamá! 🎉</button>
+    <div id="setup-modal">
+        <div class="setup-card">
+            <h3>Configuración</h3>
+            <div style="text-align:left; font-size:0.85rem;">
+                <label>Video de YouTube:</label>
+                <input type="text" id="yt-input" placeholder="Pega el enlace aquí">
+                
+                <label style="display:block; margin-top:15px;">Música (.mp3) desde tu móvil:</label>
+                <input type="file" id="music-input" accept="audio/*">
+            </div>
+            <button class="btn-apply" onclick="saveSettings()">GUARDAR CAMBIOS</button>
+            <button onclick="toggleSetup()" style="margin-top:10px; background:none; border:none; color:gray; cursor:pointer; font-size:0.8rem;">Cerrar</button>
+        </div>
+    </div>
+
+    <canvas id="star-canvas"></canvas>
+
+    <header>
+        <h1 class="hero-title">Mami querida</h1>
+        <p style="font-size: 1.3rem; color: #555; font-weight: 300;">La luz de mi vida y mi mayor ejemplo</p>
+        <button class="btn-start" onclick="startExperience()">¡Toca aquí Mamá! 🌸</button>
     </header>
 
-    <section class="main-container" id="mensaje">
-        <div class="photo-side">
-            <div class="flower-illustration">
-                <!-- Dibujo de flores con código SVG -->
-                <svg width="200" height="200" viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="10" fill="#ffb703" />
-                    <circle cx="50" cy="30" r="15" fill="#ff85a2" opacity="0.8" />
-                    <circle cx="70" cy="40" r="15" fill="#ff85a2" opacity="0.8" />
-                    <circle cx="70" cy="60" r="15" fill="#ff85a2" opacity="0.8" />
-                    <circle cx="50" cy="70" r="15" fill="#ff85a2" opacity="0.8" />
-                    <circle cx="30" cy="60" r="15" fill="#ff85a2" opacity="0.8" />
-                    <circle cx="30" cy="40" r="15" fill="#ff85a2" opacity="0.8" />
-                    <path d="M50 80 Q55 90 50 100" stroke="#8ecae6" stroke-width="2" fill="none" />
+    <div class="main-content" id="mensaje">
+        <div class="message-section">
+            <div class="flower-card">
+                <svg width="140" height="140" viewBox="0 0 100 100">
+                    <path d="M50 50 Q55 75 50 100" stroke="#82c91e" stroke-width="4" fill="none" />
+                    <circle cx="50" cy="50" r="10" fill="var(--magic)" />
+                    <circle cx="50" cy="32" r="14" fill="var(--primary)" opacity="0.9"><animate attributeName="r" values="14;16;14" dur="3s" repeatCount="indefinite" /></circle>
+                    <circle cx="68" cy="42" r="14" fill="var(--primary)" opacity="0.9" />
+                    <circle cx="68" cy="58" r="14" fill="var(--primary)" opacity="0.9" />
+                    <circle cx="50" cy="68" r="14" fill="var(--primary)" opacity="0.9" />
+                    <circle cx="32" cy="58" r="14" fill="var(--primary)" opacity="0.9" />
+                    <circle cx="32" cy="42" r="14" fill="var(--primary)" opacity="0.9" />
                 </svg>
-                <p style="font-family: 'Dancing Script'; font-size: 1.5rem; color: #ff85a2;">¡Te quiero mucho!</p>
+                <p style="font-family:'Dancing Script'; font-size:1.5rem; color:var(--primary); margin:10px 0 0;">Con amor</p>
+            </div>
+            <div class="letter-container">
+                Gracias por ser mi refugio, mi mayor inspiración y por todo lo que haces por mi. Eres mi mayor ejemplo de fuerza, amor y todo; eres una mujer que nunca se rinde y siempre encuentra la forma de seguir adelante con una sonrisa. Tu amor no conoce límites y siempre estás ahí para levantarme, guiarme y recordarme lo valioso que soy.
+                <br><br>
+                Hoy celebro tu vida y agradezco a Dios por tenerte. Eres mi mayor ejemplo de fuerza, amor y ternura. Gracias por cada consejo, por cada abrazo y por siempre estar ahí. ¡Que tengas un grandioso cumpleaños!
             </div>
         </div>
-        <div class="text-side">
-            <h2>Mami querida</h2>
-            <p class="message-p">
-                Hoy celebro tu vida y agradezco a Dios por tenerte. Eres mi mayor ejemplo de fuerza, amor y ternura. Gracias por cada consejo, por cada abrazo y por estar siempre ahí.
-                <br><br>
-                Espero que este pequeño detalle te saque una sonrisa, porque te mereces todo lo mejor del mundo hoy y siempre.
-            </p>
-        </div>
-    </section>
 
-    <section class="cards-grid">
-        <div class="card">
-            <h3>Tu Amor</h3>
-            <p>Es el motor que me ayuda a ser mejor cada día.</p>
+        <div id="video" style="text-align: center; margin-top: 100px;">
+            <h2 style="font-family:'Dancing Script'; color:var(--primary); font-size:3rem;">Un regalo para ti</h2>
+            <div class="video-container" id="video-box">
+                <video id="local-v" controls playsinline style="display:none;"></video>
+                <div id="yt-v" style="display:none; width:100%; height:100%;"></div>
+                <div id="placeholder-v" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; font-size:0.9rem;">Configura un video en los ajustes</div>
+            </div>
         </div>
-        <div class="card">
-            <h3>Tu Sonrisa</h3>
-            <p>Es la luz que ilumina toda nuestra casa.</p>
-        </div>
-        <div class="card">
-            <h3>Tu Apoyo</h3>
-            <p>Gracias por creer en mí siempre.</p>
-        </div>
-    </section>
 
-    <footer>
-        Con todo mi corazón, tu hijo ❤️
-    </footer>
+        <!-- SECCIÓN DE FRASES RECUPERADA -->
+        <div id="frases" class="frases-grid">
+            <div class="frase-card">
+                <h3>Tu Amor</h3>
+                <p>"Es el motor que ilumina mis días y me da la paz necesaria para soñar en grande cada mañana."</p>
+            </div>
+            <div class="frase-card">
+                <h3>Tu Fuerza</h3>
+                <p>"Me enseñaste que la verdadera valentía es levantarse con una sonrisa incluso tras la tormenta."</p>
+            </div>
+            <div class="frase-card">
+                <h3>Tu Luz</h3>
+                <p>"Eres la persona que hace que nuestro hogar sea el lugar más cálido y feliz de todo el mundo."</p>
+            </div>
+        </div>
+        
+        <footer>Hecho con todo el amor del mundo para ti ❤️</footer>
+    </div>
+
+    <div id="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bg-music" loop></audio>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script>
-        function lanzarConfeti() {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ['#ff85a2', '#fbb1bd', '#ffb703']
-            });
+        const nav = document.getElementById('top-nav');
+        const audio = document.getElementById('bg-music');
+        const mBtn = document.getElementById('music-btn');
+        const vLocal = document.getElementById('local-v');
+        const vYT = document.getElementById('yt-v');
+        const vPlace = document.getElementById('placeholder-v');
+
+        function toggleSetup() {
+            const m = document.getElementById('setup-modal');
+            m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
         }
-        window.onload = function() {
-            setTimeout(lanzarConfeti, 1000);
-        };
+
+        function extractYT(url) {
+            const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function saveSettings() {
+            const ytUrl = document.getElementById('yt-input').value;
+            const mFile = document.getElementById('music-input').files[0];
+
+            const ytID = extractYT(ytUrl);
+            if (ytID) {
+                vPlace.style.display = 'none';
+                vLocal.style.display = 'none';
+                vYT.style.display = 'block';
+                vYT.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytID}?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            } else if (ytUrl) {
+                vPlace.style.display = 'none';
+                vYT.style.display = 'none';
+                vLocal.style.display = 'block';
+                vLocal.src = ytUrl;
+            }
+
+            if(mFile) {
+                audio.src = URL.createObjectURL(mFile);
+            }
+            
+            toggleSetup();
+        }
+
+        function startExperience() {
+            nav.classList.add('visible');
+            mBtn.style.display = 'flex';
+            if(audio.src) { audio.play().catch(()=>{}); mBtn.innerText = '⏸️'; }
+            
+            const duration = 3000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff85a2', '#ffd700'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff85a2', '#ffd700'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            document.getElementById('mensaje').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMusic() {
+            if(audio.paused) { audio.play(); mBtn.innerText = '⏸️'; } 
+            else { audio.pause(); mBtn.innerText = '🎵'; }
+        }
+
+        // Estrellas de fondo
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.onresize = resize; resize();
+        class Star {
+            constructor() { this.x=Math.random()*canvas.width; this.y=Math.random()*canvas.height; this.s=Math.random()*1.5; this.a=Math.random(); this.v=0.01; }
+            draw() { 
+                this.a+=this.v; if(this.a>1||this.a<0) this.v*=-1; 
+                ctx.fillStyle=`rgba(255,133,162,${Math.max(0,this.a)})`; 
+                ctx.beginPath(); ctx.arc(this.x,this.y,this.s,0,Math.PI*2); ctx.fill(); 
+            }
+        }
+        for(let i=0; i<80; i++) stars.push(new Star());
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); stars.forEach(s=>s.draw()); requestAnimationFrame(animate); }
+        animate();
     </script>
 </body>
 </html>
